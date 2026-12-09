@@ -1,0 +1,24 @@
+# Netlify config for the `web` frontend (monorepo root).
+# The API is NOT deployed here — it runs on Render (see render.yaml).
+# Repo package.json pins packageManager=bun@1.4.5, which Netlify uses.
+
+[build]
+  # Install the whole Bun workspace (web depends on @workspace/ui), then
+  # build only the web app.
+  command = "bun install --frozen-lockfile && bunx turbo build --filter=web"
+  publish = "apps/web/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Required env var (set in Netlify UI -> Site settings -> Environment variables):
+#   VITE_API_URL=https://skool-ieoi.onrender.com
+# apps/web/.env is gitignored, so it is NOT available at build time unless
+# set in the dashboard. Vite inlines VITE_* vars at build time.
+
+# SPA fallback: TanStack Router uses browser history, so direct visits /
+# refreshes on /login, /register, /admin/* must serve index.html.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

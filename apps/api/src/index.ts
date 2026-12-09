@@ -24,7 +24,13 @@ interface Bindings {
 }
 
 const app = new Hono<{ Bindings: Bindings }>()
-app.use("/api/*", cors())
+app.use(
+  "/api/*",
+  cors({
+    // NOTE: no trailing slash — browsers send Origin without one.
+    origin: [Bun.env.FRONTEND_URL ?? "https://skool-cirejr.netlify.app"],
+  })
+)
 
 app.get("/api/health", async (c) => {
   const result = await db.query(`SELECT version()`)
@@ -223,10 +229,8 @@ app.patch(
 )
 
 export default {
-  port: 8000,
+  hostname: "0.0.0.0",
+  // Render injects PORT; fall back to 8000 for local dev.
+  port: Number(Bun.env.PORT ?? 8000),
   fetch: app.fetch,
 }
-
-/* curl -d '{ "firstName": "Jidata", "lastName": "Touré", "email": "tourejidata@gmail.com", "class": "1ere", "phone": "+221778427300" }' \
--H "Content-Type: application/json" \
--X POST http://localhost:8000/api/register */

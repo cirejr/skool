@@ -8,7 +8,10 @@ import * as db from "../db";
 import { getRegistrations, submitRegistration, createCourse, getCourses, getProspects, changeStatus, } from "../lib/data";
 import { formationSchema, loginForm, registrationSchema } from "../lib/types";
 const app = new Hono();
-app.use("/api/*", cors());
+app.use("/api/*", cors({
+    // NOTE: no trailing slash — browsers send Origin without one.
+    origin: [Bun.env.FRONTEND_URL ?? "https://skool-cirejr.netlify.app"],
+}));
 app.get("/api/health", async (c) => {
     const result = await db.query(`SELECT version()`);
     return c.json(result.rows);
@@ -134,9 +137,8 @@ app.patch("/api/admin/registrations/:id/status", zValidator("json", z.object({ s
     return c.json({ data: result.success.data, message: result.success.message }, 201);
 });
 export default {
-    port: 8000,
+    hostname: "0.0.0.0",
+    // Render injects PORT; fall back to 8000 for local dev.
+    port: Number(Bun.env.PORT ?? 8000),
     fetch: app.fetch,
 };
-/* curl -d '{ "firstName": "Jidata", "lastName": "Touré", "email": "tourejidata@gmail.com", "class": "1ere", "phone": "+221778427300" }' \
--H "Content-Type: application/json" \
--X POST http://localhost:8000/api/register */

@@ -1,0 +1,28 @@
+# Render Blueprint for the `api` backend.
+# IMPORTANT: this file only takes effect when the service is created via
+# Render -> New -> Blueprint from this repo. A manually-created service
+# does NOT adopt it — copy the build/start commands and env vars below
+# into the existing service's Settings/Environment tabs instead.
+#
+# The API is Bun-specific (import from "bun", Bun.env, default-export
+# { port, fetch }), so the runtime MUST be Bun, not Node.
+
+services:
+  - type: web
+    name: skool-ieoi # keeps https://skool-ieoi.onrender.com
+    runtime: "node"
+    plan: free
+    buildCommand: "cd apps/api && bun install --frozen-lockfile && bun run build"
+    startCommand: "cd apps/api && bun run start"
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      # Render injects PORT automatically; the app reads it (see
+      # apps/api/src/index.ts). Do not set PORT manually.
+      - key: FRONTEND_URL
+        value: https://skool-cirejr.netlify.app
+      - key: DATABASE_URL
+        sync: false # set value in the dashboard; add ?sslmode=require for Neon
+      - key: JWT_SECRET
+        sync: false # set value in the dashboard

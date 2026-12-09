@@ -11,8 +11,6 @@ const admin = {
 }
 
 async function createAdmin(data: typeof admin) {
-  console.log("starting")
-  console.log("data:", data)
   try {
     const [result] = await Bun.sql`
 		INSERT INTO users ${Bun.sql(data, "password_hash", "first_name", "last_name", "email")}
