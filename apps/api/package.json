@@ -1,0 +1,24 @@
+{
+  "name": "api",
+  "scripts": {
+    "dev": "bun run --hot src/index.ts",
+    "lint": "eslint",
+    "check": "bun check",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@hono/eslint-config": "^2.1.1",
+    "@hono/zod-validator": "^0.9.1",
+    "hono": "^4.13.16",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/bun": "latest",
+    "@types/node": "^24",
+    "@types/pg": "^8.23.1",
+    "eslint": "^10.16.0",
+    "typescript-eslint": "^8.75.0"
+  }
+}
