@@ -24,11 +24,27 @@ interface Bindings {
 }
 
 const app = new Hono<{ Bindings: Bindings }>()
+
+// CORS origins: FRONTEND_URL (comma-separated) for prod, plus the usual
+// local Vite origins so direct localhost calls work in dev. NOTE: no
+// trailing slash — browsers send Origin without one.
+const FRONTEND_ORIGINS = (
+  Bun.env.FRONTEND_URL ?? "https://skool-cirejr.netlify.app"
+)
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean)
+const DEV_ORIGINS = [
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+  "http://localhost:4173",
+  "http://127.0.0.1:4173",
+]
+
 app.use(
   "/api/*",
   cors({
-    // NOTE: no trailing slash — browsers send Origin without one.
-    origin: [Bun.env.FRONTEND_URL ?? "https://skool-cirejr.netlify.app"],
+    origin: [...new Set([...FRONTEND_ORIGINS, ...DEV_ORIGINS])],
   })
 )
 
@@ -131,7 +147,7 @@ app.post(
       phone: data.phone,
     } satisfies z.infer<typeof prospectSchema>
 
-    const result = await submitRegistration(prospect, data.formation)
+    const result = await submitRegistration(prospect, data.formation, data.status)
     if (!result.ok) {
       return c.json(
         { error: result.error.message },

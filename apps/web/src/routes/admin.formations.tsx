@@ -1,5 +1,5 @@
 import * as React from "react"
-import { createFileRoute } from "@tanstack/react-router"
+import { Link, createFileRoute } from "@tanstack/react-router"
 import { toast } from "sonner"
 import { HugeiconsIcon } from "@hugeicons/react"
 import {
@@ -21,6 +21,7 @@ import {
   updateFormation,
 } from "@/lib/api"
 import { formatPrice } from "@/lib/format"
+import { hasFormationDetail } from "@/lib/formation-details"
 import { copyToClipboard } from "@/lib/clipboard"
 import type { Formation } from "@/lib/types"
 import { Badge } from "@workspace/ui/components/badge"
@@ -211,7 +212,22 @@ function FormationsPage() {
                   </Badge>
                 </div>
 
-                <div className="mt-auto flex items-center gap-2">
+                <div className="mt-auto flex flex-wrap items-center gap-2">
+                  {hasFormationDetail(formation.slug) ? (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      nativeButton={false}
+                      render={
+                        <Link
+                          to="/formations/details/$slug"
+                          params={{ slug: formation.slug }}
+                        />
+                      }
+                    >
+                      Page détaillée
+                    </Button>
+                  ) : null}
                   <Button
                     variant="outline"
                     size="sm"

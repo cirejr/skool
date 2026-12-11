@@ -24,7 +24,10 @@ export default defineConfig(({ mode }) => {
     server: {
       proxy: {
         "/api": {
-          target: env.VITE_API_URL || "http://localhost:8000",
+          // Dev-only proxy target, deliberately NOT VITE_API_URL: that var
+          // holds the production API URL (see .env.production) and must not
+          // leak into local dev. API_PROXY_URL overrides the local default.
+          target: env.API_PROXY_URL || "http://localhost:8000",
           changeOrigin: true,
         },
       },

@@ -21,6 +21,9 @@ const registrationSchema = z.intersection(
   prospectSchema,
   z.object({
     formation: z.string().trim().min(2).toLowerCase(),
+    // Public registrants may only self-report interest or confirmation
+    // (e.g. clicked a pricing button); "paid" stays admin-only.
+    status: z.enum(["interested", "confirmed"]).optional(),
   })
 )
 

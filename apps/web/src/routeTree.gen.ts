@@ -11,12 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdminRouteImport } from './routes/admin'
+import { Route as FormationsRouteImport } from './routes/formations'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminFormationsRouteImport } from './routes/admin.formations'
 import { Route as AdminProspectsRouteImport } from './routes/admin.prospects'
 import { Route as AdminRegistrationsRouteImport } from './routes/admin.registrations'
+import { Route as FormationsDetailsSlugRouteImport } from './routes/formations_.details.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -26,6 +28,11 @@ const IndexRoute = IndexRouteImport.update({
 const AdminRoute = AdminRouteImport.update({
   id: '/admin',
   path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FormationsRoute = FormationsRouteImport.update({
+  id: '/formations',
+  path: '/formations',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -58,74 +65,93 @@ const AdminRegistrationsRoute = AdminRegistrationsRouteImport.update({
   path: '/registrations',
   getParentRoute: () => AdminRoute,
 } as any)
+const FormationsDetailsSlugRoute = FormationsDetailsSlugRouteImport.update({
+  id: '/formations_/details/$slug',
+  path: '/formations/details/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/formations': typeof FormationsRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/admin/formations': typeof AdminFormationsRoute
   '/admin/prospects': typeof AdminProspectsRoute
   '/admin/registrations': typeof AdminRegistrationsRoute
   '/admin/': typeof AdminIndexRoute
+  '/formations/details/$slug': typeof FormationsDetailsSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/formations': typeof FormationsRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/admin/formations': typeof AdminFormationsRoute
   '/admin/prospects': typeof AdminProspectsRoute
   '/admin/registrations': typeof AdminRegistrationsRoute
   '/admin': typeof AdminIndexRoute
+  '/formations/details/$slug': typeof FormationsDetailsSlugRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/admin': typeof AdminRouteWithChildren
+  '/formations': typeof FormationsRoute
   '/login': typeof LoginRoute
   '/register': typeof RegisterRoute
   '/admin/formations': typeof AdminFormationsRoute
   '/admin/prospects': typeof AdminProspectsRoute
   '/admin/registrations': typeof AdminRegistrationsRoute
   '/admin/': typeof AdminIndexRoute
+  '/formations_/details/$slug': typeof FormationsDetailsSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/admin'
+    | '/formations'
     | '/login'
     | '/register'
     | '/admin/formations'
     | '/admin/prospects'
     | '/admin/registrations'
     | '/admin/'
+    | '/formations/details/$slug'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/formations'
     | '/login'
     | '/register'
     | '/admin/formations'
     | '/admin/prospects'
     | '/admin/registrations'
     | '/admin'
+    | '/formations/details/$slug'
   id:
     | '__root__'
     | '/'
     | '/admin'
+    | '/formations'
     | '/login'
     | '/register'
     | '/admin/formations'
     | '/admin/prospects'
     | '/admin/registrations'
     | '/admin/'
+    | '/formations_/details/$slug'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRouteWithChildren
+  FormationsRoute: typeof FormationsRoute
   LoginRoute: typeof LoginRoute
   RegisterRoute: typeof RegisterRoute
+  FormationsDetailsSlugRoute: typeof FormationsDetailsSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -142,6 +168,13 @@ declare module '@tanstack/react-router' {
       path: '/admin'
       fullPath: '/admin'
       preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/formations': {
+      id: '/formations'
+      path: '/formations'
+      fullPath: '/formations'
+      preLoaderRoute: typeof FormationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -186,6 +219,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminRegistrationsRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/formations_/details/$slug': {
+      id: '/formations_/details/$slug'
+      path: '/formations/details/$slug'
+      fullPath: '/formations/details/$slug'
+      preLoaderRoute: typeof FormationsDetailsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -208,8 +248,10 @@ const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRouteWithChildren,
+  FormationsRoute: FormationsRoute,
   LoginRoute: LoginRoute,
   RegisterRoute: RegisterRoute,
+  FormationsDetailsSlugRoute: FormationsDetailsSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

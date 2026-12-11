@@ -12,8 +12,11 @@ import { Label } from "@workspace/ui/components/label"
 import { ApiError, registerProspect } from "@/lib/api"
 
 export const Route = createFileRoute("/register")({
-  validateSearch: (search: Record<string, unknown>) => ({
+  validateSearch: (
+    search: Record<string, unknown>
+  ): { formation: string; source?: "pricing" } => ({
     formation: typeof search.formation === "string" ? search.formation : "",
+    source: search.source === "pricing" ? "pricing" : undefined,
   }),
   component: RegisterPage,
 })
@@ -26,7 +29,7 @@ const emptyForm = {
 }
 
 function RegisterPage() {
-  const { formation } = Route.useSearch()
+  const { formation, source } = Route.useSearch()
   const formationSlug = formation.trim().toLowerCase()
   const hasFormation = /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(formationSlug)
   const formationName = formationSlug
@@ -58,6 +61,9 @@ function RegisterPage() {
         email: form.email.trim(),
         phone: form.phone.trim(),
         formation: formationSlug,
+        // Arrived from a pricing button on a formation detail page:
+        // mark the registration "confirmé" instead of a simple prospect.
+        status: source === "pricing" ? "confirmed" : undefined,
       })
       setSubmittedName(form.first_name.trim())
     } catch (err) {

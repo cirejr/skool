@@ -1,2 +1,5 @@
 # deps
 node_modules/
+
+# Prod DB snapshots / local backups (sync-prod-to-local.sh)
+.backups/

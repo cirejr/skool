@@ -42,7 +42,8 @@ export async function getRegistrations(): Promise<Result> {
 
 export async function submitRegistration(
   prospectInput: z.infer<typeof prospectSchema>,
-  formationSlug: string
+  formationSlug: string,
+  status: RegistrationStatus = "interested"
 ): Promise<Result> {
   try {
     const [row] = await sql.begin(async (tx) => {
@@ -63,8 +64,13 @@ export async function submitRegistration(
 			`
 
       const registrationRow = await tx`
-				INSERT INTO registrations (prospect_id, formation_id) VALUES(${prospect.id},${formation.id})
-				ON CONFLICT (prospect_id, formation_id) DO NOTHING
+				INSERT INTO registrations (prospect_id, formation_id, status) VALUES(${prospect.id},${formation.id},${status})
+				ON CONFLICT (prospect_id, formation_id) DO UPDATE SET
+					status = CASE
+						WHEN registrations.status = 'paid' THEN 'paid'
+						WHEN EXCLUDED.status = 'confirmed' THEN 'confirmed'
+						ELSE registrations.status
+					END
     		RETURNING id, prospect_id, formation_id, status, created_at
 			`
 

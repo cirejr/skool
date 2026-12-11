@@ -40,6 +40,8 @@ export type RegisterProspectInput = {
   email: string
   phone: string
   formation: string
+  /** Set to "confirmed" when the registrant came from a pricing button. */
+  status?: "interested" | "confirmed"
 }
 
 export type BulkConvertInput = {
