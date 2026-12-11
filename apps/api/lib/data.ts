@@ -137,7 +137,15 @@ export async function getCourses(): Promise<Result> {
 export async function getProspects(): Promise<Result> {
   try {
     const prospects = await sql`
-			    SELECT * FROM prospects;
+			    SELECT
+					p.*,
+					COUNT(r.id)::int AS registration_count,
+					COALESCE(array_agg(f.title) FILTER (WHERE f.title IS NOT NULL), '{}') AS formations
+				FROM prospects p
+				LEFT JOIN registrations r ON r.prospect_id = p.id
+				LEFT JOIN formations f ON f.id = r.formation_id
+				GROUP BY p.id
+				ORDER BY p.created_at DESC;
 			`
     return {
       ok: true,

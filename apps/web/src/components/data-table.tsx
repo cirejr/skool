@@ -28,12 +28,14 @@ import {
   MoreVerticalCircle01Icon,
   Refresh01Icon,
   Search01Icon,
+  WhatsappIcon,
 } from "@hugeicons/core-free-icons"
 
 import { useIsMobile } from "@/hooks/use-mobile"
 import { formatDate, fullName, initials } from "@/lib/format"
 import { copyToClipboard } from "@/lib/clipboard"
 import type { Prospect } from "@/lib/types"
+import { buildWhatsAppUrl } from "@/lib/whatsapp"
 import { Avatar, AvatarFallback } from "@workspace/ui/components/avatar"
 import { Badge } from "@workspace/ui/components/badge"
 import { Button } from "@workspace/ui/components/button"
@@ -89,6 +91,44 @@ const features = tableFeatures({
 })
 
 const columnHelper = createColumnHelper<typeof features, Prospect>()
+
+function WhatsAppContactButton({
+  prospect,
+  variant = "icon",
+}: {
+  prospect: Prospect
+  variant?: "icon" | "full"
+}) {
+  const url = buildWhatsAppUrl(prospect)
+  if (!url) return null
+
+  if (variant === "full") {
+    return (
+      <Button
+        nativeButton={false}
+        render={<a href={url} target="_blank" rel="noopener noreferrer" />}
+        className="bg-[#1fa855] text-white hover:bg-[#178a44]"
+      >
+        <HugeiconsIcon icon={WhatsappIcon} strokeWidth={2} />
+        Contacter sur WhatsApp
+      </Button>
+    )
+  }
+
+  return (
+    <Button
+      variant="ghost"
+      size="icon-sm"
+      nativeButton={false}
+      render={<a href={url} target="_blank" rel="noopener noreferrer" />}
+      aria-label={`Contacter ${fullName(prospect)} sur WhatsApp`}
+      title={`Contacter ${fullName(prospect)} sur WhatsApp`}
+      className="text-[#1fa855] hover:bg-[#1fa855]/10 hover:text-[#178a44]"
+    >
+      <HugeiconsIcon icon={WhatsappIcon} strokeWidth={2} />
+    </Button>
+  )
+}
 
 async function copyValue(value: string, label: string) {
   if (await copyToClipboard(value)) {
@@ -204,6 +244,7 @@ function ProspectDrawer({ prospect }: { prospect: Prospect }) {
         </div>
 
         <DrawerFooter>
+          <WhatsAppContactButton prospect={prospect} variant="full" />
           <Button
             variant="outline"
             onClick={() => void copyValue(prospect.email, "Email")}
@@ -255,7 +296,12 @@ const columns = columnHelper.columns([
   columnHelper.accessor("phone", {
     header: "Téléphone",
     cell: ({ row }) => (
-      <span className="text-muted-foreground">{row.original.phone || "—"}</span>
+      <div className="flex items-center gap-1">
+        <span className="text-muted-foreground">
+          {row.original.phone || "—"}
+        </span>
+        <WhatsAppContactButton prospect={row.original} />
+      </div>
     ),
   }),
   columnHelper.accessor("registration_count", {
@@ -304,7 +350,22 @@ const columns = columnHelper.columns([
           <HugeiconsIcon icon={MoreVerticalCircle01Icon} strokeWidth={2} />
           <span className="sr-only">Actions</span>
         </DropdownMenuTrigger>
-        <DropdownMenuContent align="end" className="w-48">
+        <DropdownMenuContent align="end" className="w-56">
+          {buildWhatsAppUrl(row.original) ? (
+            <DropdownMenuItem
+              onClick={() => {
+                const url = buildWhatsAppUrl(row.original)
+                if (url) window.open(url, "_blank", "noopener,noreferrer")
+              }}
+            >
+              <HugeiconsIcon
+                icon={WhatsappIcon}
+                strokeWidth={2}
+                className="text-[#1fa855]"
+              />
+              Contacter sur WhatsApp
+            </DropdownMenuItem>
+          ) : null}
           <DropdownMenuItem
             onClick={() => void copyValue(row.original.email, "Email")}
           >
