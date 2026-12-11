@@ -397,27 +397,6 @@ function FormationDetailPage() {
           </div>
         </section>
 
-        {/* CTA */}
-        <section className="mt-11 flex flex-col items-start gap-4 rounded-3xl bg-[linear-gradient(125deg,#103f2c,#176b45)] p-7 text-white sm:mt-[62px] sm:flex-row sm:items-center sm:justify-between sm:p-8 print:hidden">
-          <div>
-            <h2 className="text-xl font-bold tracking-[-0.03em] sm:text-2xl">
-              {detail.cta.title}
-            </h2>
-            <p className="mt-1.5 max-w-lg text-sm text-white/80">
-              {detail.cta.text}
-            </p>
-          </div>
-          <Button
-            size="lg"
-            nativeButton={false}
-            render={registerLink}
-            className="h-11 shrink-0 gap-2 rounded-full bg-[#d9ef79] px-5 text-sm font-bold text-[#105b39] hover:bg-[#e5f5b4]"
-          >
-            Je m'inscris
-            <HugeiconsIcon icon={ArrowRight01Icon} strokeWidth={2} />
-          </Button>
-        </section>
-
         <div className="mt-11 sm:mt-[62px] print:hidden">
           <OtherFormationsSection
             summaries={getOtherFormationSummaries(detail.slug)}

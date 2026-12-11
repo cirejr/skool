@@ -49,7 +49,6 @@ export type FormationDetail = {
     intro: string
     steps: { value: string; label: string }[]
   }
-  cta: { title: string; text: string }
   footerLabel: string
   summary: FormationSummaryInfo
   pricing: {
@@ -192,10 +191,6 @@ const FORMATION_DETAILS: Record<string, FormationDetailEntry> = {
         { value: "50 min", label: "Exercices pratiques" },
         { value: "10 min", label: "Correction et questions" },
       ],
-    },
-    cta: {
-      title: "Prêt à aller plus loin avec Excel ?",
-      text: "Rejoignez la prochaine session : 24 heures de pratique, en petits groupes, sur des cas professionnels.",
     },
     footerLabel: "FORMATION EXCEL · Perfectionnement pratique",
     summary: {
