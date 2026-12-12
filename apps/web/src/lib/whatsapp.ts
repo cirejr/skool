@@ -59,7 +59,7 @@ const FORMATION_MESSAGE_INFOS: Record<string, FormationMessageInfo> = {
     programme:
       "Formules et fonctions avancées, recherche de données, tableaux croisés dynamiques et graphiques.",
     duree: "24 heures — 12 séances de 2 heures (6 semaines)",
-    tarif: "54 900 FCFA en paiement unique",
+    tarif: "44 900 FCFA en paiement unique",
     pitch:
       "L'idée est de consolider les bases d'Excel et d'aller plus loin : automatiser vos calculs et construire des outils de gestion adaptés à vos besoins professionnels.",
   },
@@ -69,7 +69,7 @@ const FORMATION_MESSAGE_INFOS: Record<string, FormationMessageInfo> = {
     programme:
       "Formules et fonctions avancées, recherche de données, tableaux croisés dynamiques et graphiques.",
     duree: "24 heures — 12 séances de 2 heures (6 semaines)",
-    tarif: "54 900 FCFA en paiement unique",
+    tarif: "44 900 FCFA en paiement unique",
     pitch:
       "L'idée est de consolider les bases d'Excel et d'aller plus loin : automatiser vos calculs et construire des outils de gestion adaptés à vos besoins professionnels.",
   },

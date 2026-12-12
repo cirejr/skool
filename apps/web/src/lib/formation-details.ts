@@ -214,7 +214,7 @@ const FORMATION_DETAILS: Record<string, FormationDetailEntry> = {
         { label: "Niveau", value: "Intermédiaire" },
       ],
       label: "Investissement",
-      amount: "54 900",
+      amount: "44 900",
       currencyNote: "FCFA",
       totalNote: "Paiement unique pour les 24 heures de formation.",
       includedTitle: "Ce qui est inclus :",
